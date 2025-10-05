@@ -45,3 +45,132 @@
 .image-container:hover::before {
   opacity: 1;
 }
+
+.image-info-panel {
+  margin-top: 1rem;
+  background: #f8f9fa;
+  border: 1px solid #e9ecef;
+  border-radius: 8px;
+  font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+  overflow: hidden;
+}
+
+.info-section {
+  padding: 0.75rem;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.info-section:last-child {
+  border-bottom: none;
+}
+
+.info-section-title {
+  margin: 0 0 0.5rem 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #495057;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.highlight-section {
+  background: #e3f2fd;
+  border-left: 4px solid #2196f3;
+}
+
+.description-content {
+  background: #ffffff;
+  padding: 0.75rem;
+  border-radius: 4px;
+  border: 1px solid #dee2e6;
+  font-style: italic;
+  color: #495057;
+  line-height: 1.4;
+  word-wrap: break-word;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  min-height: 1.25rem;
+}
+
+.info-label {
+  font-weight: 600;
+  color: #495057;
+  margin-right: 0.5rem;
+  min-width: 80px;
+  flex-shrink: 0;
+}
+
+.info-value {
+  color: #212529;
+  flex: 1;
+  word-break: break-all;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.info-value:hover {
+  white-space: normal;
+  word-break: break-word;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .info-grid {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  
+  .info-item {
+    flex-direction: column;
+    align-items: flex-start;
+    min-height: auto;
+    margin-bottom: 0.25rem;
+  }
+  
+  .info-label {
+    min-width: auto;
+    margin-right: 0;
+    margin-bottom: 0.125rem;
+    font-size: 0.7rem;
+  }
+  
+  .info-value {
+    white-space: normal;
+    word-break: break-word;
+    font-size: 0.7rem;
+  }
+}
+
+.loading-text {
+  margin: 0;
+  color: #6c757d;
+  font-style: italic;
+  text-align: center;
+  padding: 1rem;
+}
+
+
+.no-metadata-text {
+  margin: 0;
+  color: #6c757d;
+  font-style: italic;
+  text-align: center;
+  padding: 1rem;
+  background: #f8f9fa;
+  border-radius: 4px;
+  border: 1px dashed #dee2e6;
+  font-size: 0.75rem;
+  line-height: 1.4;
+}

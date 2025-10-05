@@ -13,10 +13,12 @@ function App() {
   const [isProcessing, setIsProcessing] = useState(false)
   const [error, setError] = useState(null)
   const [progressMessage, setProgressMessage] = useState('')
+  const [imageDimensions, setImageDimensions] = useState(null)
 
   const handleImageSelect = useCallback(async (file) => {
     try {
       setError(null)
+      setImageDimensions(null) // Reset dimensions
       
       // Check file size (10MB limit)
       if (file.size > 10 * 1024 * 1024) {
@@ -74,8 +76,20 @@ function App() {
       <main className="app-main">
         <div className="left-panel">
           <ImageUpload onImageSelect={handleImageSelect} />
-          {resizedImage && (
-            <ImageDisplay image={resizedImage} alt="Selected image" />
+          {resizedImage && selectedImage && (
+            <ImageDisplay 
+              image={resizedImage} 
+              alt="Selected image"
+              fileInfo={{
+                name: selectedImage.file.name,
+                size: selectedImage.file.size,
+                type: selectedImage.file.type,
+                lastModified: selectedImage.file.lastModified,
+                dimensions: imageDimensions,
+                setDimensions: setImageDimensions,
+                file: selectedImage.file
+              }}
+            />
           )}
         </div>
 
